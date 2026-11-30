@@ -68,6 +68,13 @@ can replace any kit file with its own copy.
 
    Two utilities set the rest, before the kit runs: `setLogger(logger)` routes the kit's logging to the app's
    (default: `console`), and `setDefaultIconVariant("outline" | "solid")` picks the icon set.
+8. Color presets (optional): `@vc-frontend/ui-kit/presets` exports the stock ones as `presets` and `darkPresets`
+   (name → `{ color_primary_500: "#…", … }`) and `presetStyles` (name → a loader of the preset's own stylesheet,
+   for the few that have one). Without a preset the kit uses its fallback palette. To apply one, the app:
+   - sets each key as a CSS variable outside any layer: `color_primary_500` becomes `--color-primary-500` on
+     `:root` (with a dark preset, on `:root:not(.dark)` and the dark one on `html.dark`);
+   - puts the name on `<html data-preset="<name>">`;
+   - calls `presetStyles[name]?.()`; the stylesheet only applies under that attribute, in `vc.preset`.
 
 `smoke/` is such an app; `node scripts/smoke.mjs` installs the packed package into a copy of it and builds it.
 
