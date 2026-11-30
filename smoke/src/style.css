@@ -1,0 +1,7 @@
+/* `base.tw`, not `base`: on Tailwind 3 a block named exactly `base` is a Tailwind directive, not a layer. */
+@layer base.tw {
+  @tailwind base;
+}
+
+@tailwind components;
+@tailwind utilities;
