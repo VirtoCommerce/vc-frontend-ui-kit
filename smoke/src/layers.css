@@ -1,0 +1,4 @@
+/* The kit's cascade layers. Loaded before any kit stylesheet, so this statement fixes their order. Tailwind's
+   preflight sits in `base`, below the kit: the kit's base rules are in `:where()` and would lose to it otherwise. */
+@layer theme, base, vc;
+@layer vc.vendor, vc.kit, vc.design, vc.preset, vc.print;

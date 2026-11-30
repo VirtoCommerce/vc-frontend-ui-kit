@@ -40,6 +40,8 @@ const checks = {
   "the app's useComponentId replaced the package's": js.includes("smoke-shadow-"),
   "VcButton styles are in the CSS": css.includes(".vc-button"),
   "Tailwind utilities from kit templates are in the CSS": css.includes(".flex"),
+  "the kit's global styles are in the CSS": css.includes("--color-primary-500"),
+  "the kit's English messages are in the bundle": js.includes("Loading..."),
 };
 
 for (const [name, ok] of Object.entries(checks)) {
