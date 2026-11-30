@@ -42,6 +42,8 @@ const checks = {
   "Tailwind utilities from kit templates are in the CSS": css.includes(".flex"),
   "the kit's global styles are in the CSS": css.includes("--color-primary-500"),
   "the kit's English messages are in the bundle": js.includes("Loading..."),
+  "the stock presets are in the bundle": js.includes("color_primary_500"),
+  "the paprika preset's stylesheet is in the CSS": /data-preset=["']?paprika/.test(css),
 };
 
 for (const [name, ok] of Object.entries(checks)) {
