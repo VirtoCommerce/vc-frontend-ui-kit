@@ -12,6 +12,9 @@ that folder is copied into `src/` here by a bot, as a `sync: vc-frontend@<sha>` 
 - **Don't edit `src/` here.** The next sync overwrites it, and CI fails any pull request that touches it.
   Change ui-kit with a pull request to vc-frontend.
 - Everything outside `src/` (build, CI, Storybook) is edited here as usual.
+- **`package.json` here is not mirrored.** When the kit starts importing a package this file doesn't list (even
+  one vc-frontend already has), add it here first, in a pull request merged before the vc-frontend one. A check in
+  vc-frontend's CI fails a pull request whose kit imports a package missing here.
 
 ## The package
 
