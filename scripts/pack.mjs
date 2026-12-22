@@ -6,9 +6,12 @@
 // - Relative imports between kit files become `@/ui-kit/<path>`. A consumer's shadowing resolver maps that
 //   prefix to its own copy of a file first and to the package second, and TypeScript `paths` do the same.
 //   A relative import would always resolve next to the importing file, so a shadowed file would be skipped.
+// - Sass also resolves a bare path (`@use "x"`, `meta.load-css("dark/x")`) next to the importing file first, so
+//   a bare path to a kit file is rewritten the same way; any other bare path is a package and stays.
 // - Files that Node loads through the Tailwind config keep their relative imports: Node has no such alias.
 // - Shims from shims/ go into dist/shims: global declarations the kit's sources need in any consumer.
 
+import { existsSync } from "node:fs";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -26,10 +29,26 @@ const NODE_LOADED = new Set(["tailwind-preset.ts", "constants/tailwind.ts"]);
 const RELATIVE_SPECIFIER =
   /(\bfrom\s+|\bimport\s*\(\s*|\bimport\s+|@(?:use|forward|import)\s+|\burl\(\s*)(["'])(\.\.?\/[^"']*)\2/g;
 
+const SASS_BARE_SPECIFIER = /(@(?:use|forward|import)\s+|\bload-css\(\s*)(["'])([^"'@:]+)\2/g;
+
+function isKitStylesheet(target) {
+  const { dir, name, base } = path.posix.parse(target);
+  const names = [base, `${name}.scss`, `_${name}.scss`];
+
+  return names.some((file) => file.endsWith(".scss") && existsSync(path.join(SRC, dir, file)));
+}
+
 function rewrite(code, relFile) {
   const dir = path.posix.dirname(relFile);
+  const source = relFile.endsWith(".scss")
+    ? code.replace(SASS_BARE_SPECIFIER, (match, prefix, quote, specifier) => {
+        const target = path.posix.join(dir, specifier);
 
-  return code.replace(RELATIVE_SPECIFIER, (match, prefix, quote, specifier) => {
+        return isKitStylesheet(target) ? `${prefix}${quote}@/ui-kit/${target}${quote}` : match;
+      })
+    : code;
+
+  return source.replace(RELATIVE_SPECIFIER, (match, prefix, quote, specifier) => {
     const target = path.posix.normalize(path.posix.join(dir, specifier));
 
     if (target === ".." || target.startsWith("../")) {

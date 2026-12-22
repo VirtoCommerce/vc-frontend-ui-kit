@@ -85,8 +85,19 @@ can replace any kit file with its own copy.
 
 Put a file at the same path under `client-app/ui-kit` (or the `local` folder passed to the plugin), for example
 `client-app/ui-kit/components/molecules/button/vc-button.vue`. Every import of it, from the app and from inside the
-package, gets the app's file. `import.meta.glob` inside the kit (icons, preset stylesheets, locales) sees only the
-package's files, so icons, presets and translations can't be added this way.
+package, gets the app's file.
+
+A component's styles are files of their own, so an app can replace them whole and keep the kit's markup and logic:
+
+- `components/molecules/button/vc-button.scss`: the component's styles;
+- `styles/dark/molecules/vc-button.scss`: its dark rules, if it has any;
+- `styles/print/atoms/vc-button.scss`: its print rules, if it has any.
+
+Replace each one you need: the package's file stays in the build otherwise. Values a component passes from its props
+to its styles (`--props-*`) stay in the `.vue` file and reach the app's stylesheet too.
+
+`import.meta.glob` inside the kit (icons, preset stylesheets, locales) sees only the package's files, so icons,
+presets and translations can't be added this way.
 
 ### Checks
 
