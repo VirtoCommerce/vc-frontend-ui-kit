@@ -1,6 +1,6 @@
 // Installs the packed package into a clean Vite + Vue app (smoke/) outside the repo, so nothing resolves from
 // the repo's own node_modules, then type-checks and builds it. The app shadows one kit composable that kit
-// components import; the bundle must carry the app's copy.
+// components import and the stylesheets of VcButton; the build must carry the app's copies, not the package's.
 //
 // Run `node scripts/pack.mjs` first: the tarball is packed from dist/ as it is.
 
@@ -38,7 +38,11 @@ const [js, css] = await Promise.all([read(".js"), read(".css")]);
 
 const checks = {
   "the app's useComponentId replaced the package's": js.includes("smoke-shadow-"),
-  "VcButton styles are in the CSS": css.includes(".vc-button"),
+  "VcInput styles are in the CSS": css.includes(".vc-input"),
+  "the app's vc-button.scss replaced the package's": css.includes("--smoke-shadow-base"),
+  "the app's dark vc-button.scss replaced the package's": css.includes("--smoke-shadow-dark"),
+  "the app's print vc-button.scss replaced the package's": css.includes("--smoke-shadow-print"),
+  "none of the package's VcButton variant rules are left": !css.includes(".vc-button--solid"),
   "Tailwind utilities from kit templates are in the CSS": css.includes(".flex"),
   "the kit's global styles are in the CSS": css.includes("--color-primary-500"),
   "the kit's English messages are in the bundle": js.includes("Loading..."),
