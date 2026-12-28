@@ -99,12 +99,20 @@ to its styles (`--props-*`) stay in the `.vue` file and reach the app's styleshe
 `import.meta.glob` inside the kit (icons, preset stylesheets, locales) sees only the package's files, so icons,
 presets and translations can't be added this way.
 
+### Storybook
+
+`yarn storybook:dev` opens the kit's stories from `src/` on http://localhost:6007, with toolbars for the color preset
+and dark mode. `.storybook/` stands in for an app: `base.scss` has the layer order, the preflight, the fonts and the
+preset's app colors, `vite.config.ts` puts component styles into `vc.kit`. An app's designs are not here, they are in
+vc-frontend's Storybook.
+
 ### Checks
 
 ```bash
 yarn check-locales
 yarn validate:types
 yarn test:unit run
+yarn storybook:build
 node scripts/pack.mjs && node scripts/smoke.mjs
 ```
 

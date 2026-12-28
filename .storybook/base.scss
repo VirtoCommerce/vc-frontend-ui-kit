@@ -1,0 +1,46 @@
+@use "@/ui-kit/styles/focus-ring" as *;
+
+// What an app gives the kit: the layer order, Tailwind's preflight below the kit, the fonts and the colors.
+// The first stylesheet of the preview, because the first one that names a layer fixes its place.
+@layer theme, base, vc;
+@layer vc.vendor, vc.kit, vc.design, vc.preset, vc.print;
+
+// The storefront passes the preset's app colours to the kit's tokens (vc-frontend's `_colors.scss`). A color the preset
+// doesn't set leaves the component on its own default.
+@layer theme {
+  :root {
+    --vc-breadcrumbs-link-color: var(--color-link);
+    --vc-breadcrumbs-link-hover-color: var(--color-link-hover);
+    --vc-container-bg-color: var(--color-body-bg);
+    --vc-file-link-color: var(--color-link);
+    --vc-file-link-hover-color: var(--color-link-hover);
+    --vc-line-items-subtotal-color: var(--color-price);
+    --vc-product-button-link-color: var(--color-link);
+    --vc-product-button-link-hover-color: var(--color-link-hover);
+    --vc-product-title-link-color: var(--color-link);
+    --vc-product-title-link-hover-color: var(--color-link-hover);
+    --vc-product-title-text-color: var(--color-body-text);
+    --vc-shape-bg-color: var(--color-shape-icon-bg);
+    --vc-shape-color: var(--color-shape-icon);
+  }
+}
+
+// `base.tw`, not `base`: on Tailwind 3 a block named exactly `base` is a Tailwind directive, not a layer.
+@layer base.tw {
+  @tailwind base;
+
+  @layer base {
+    html {
+      @apply font-base;
+    }
+
+    body,
+    .docs-story {
+      background-color: var(--color-additional-50);
+    }
+
+    body *:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

@@ -43,10 +43,12 @@
   },
   "scripts": {
     "prepack": "node scripts/pack.mjs",
-    "validate:types": "vue-tsc --noEmit -p tsconfig.json",
+    "validate:types": "vue-tsc --noEmit -p tsconfig.json && vue-tsc --noEmit -p .storybook/tsconfig.json",
     "test:unit": "vitest",
     "check-locales": "node scripts/check-locales.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "storybook:dev": "storybook dev --port 6007 --no-open",
+    "storybook:build": "storybook build"
   },
   "peerDependencies": {
     "@vueuse/core": "^14.4.0",
@@ -79,7 +81,11 @@
     "yup": "^1.7.1"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "9.1.21",
+    "@storybook/addon-docs": "9.1.21",
+    "@storybook/vue3-vite": "9.1.21",
     "@types/node": "^24.19.2",
+    "@types/react": "^19",
     "@vitejs/plugin-vue": "^6.0.10",
     "@vue/test-utils": "^2.5.1",
     "@vue/tsconfig": "^0.9.1",
@@ -88,6 +94,8 @@
     "postcss": "^8.5.32",
     "postcss-selector-parser": "^7.1.7",
     "sass": "^1.106.1",
+    "storybook": "9.1.21",
+    "storybook-addon-tag-badges": "^2.0.4",
     "tailwindcss": "^3.4.19",
     "typescript": "5.9.3",
     "vite": "^7.3.7",

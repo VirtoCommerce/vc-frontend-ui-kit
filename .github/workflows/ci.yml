@@ -34,6 +34,9 @@ jobs:
       - name: Unit tests
         run: yarn test:unit run
 
+      - name: Storybook
+        run: yarn storybook:build
+
       - name: Pack
         run: node scripts/pack.mjs
 
