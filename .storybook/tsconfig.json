@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "include": [
+    "./*.ts",
+    "../src/**/*",
+    "../shims/*.d.ts",
+    "../env.d.ts",
+    "../vite/*.d.ts"
+  ],
+  "exclude": []
+}
